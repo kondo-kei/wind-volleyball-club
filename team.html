@@ -375,18 +375,21 @@ footer {
   }));
 
   // DATA
+  // Matches practices.html — update both when schedule changes
   const PRACTICES = [
-    '2026-12-07','2026-12-09','2026-12-14','2026-12-16',
-    '2026-12-21','2026-12-23','2026-12-28','2026-12-30',
-    '2027-01-04','2027-01-06','2027-01-11','2027-01-13',
-    '2027-01-18','2027-01-20','2027-01-25','2027-01-27',
-    '2027-02-01','2027-02-03','2027-02-08','2027-02-10',
-    '2027-02-15','2027-02-17','2027-02-22','2027-02-24',
-    '2027-03-01','2027-03-03','2027-03-08','2027-03-10',
-    '2027-03-15','2027-03-17',
-    '2027-04-05','2027-04-07','2027-04-12','2027-04-14',
-    '2027-04-19','2027-04-21','2027-04-26','2027-04-28',
-    '2027-05-03','2027-05-05','2027-05-10','2027-05-12',
+    {d:'2026-12-08', v:'FH'}, {d:'2026-12-11', v:'FH'}, {d:'2026-12-13', v:'JAC'},
+    {d:'2026-12-15', v:'FH'}, {d:'2026-12-18', v:'JAC'}, {d:'2026-12-20', v:'JAC'},
+    {d:'2026-12-21', v:'JAC'}, {d:'2026-12-23', v:'JAC'}, {d:'2026-12-28', v:'JAC'},
+    {d:'2026-12-30', v:'JAC'},
+    {d:'2027-01-03', v:'JAC'}, {d:'2027-01-05', v:'FH'}, {d:'2027-01-07', v:'FH'},
+    {d:'2027-01-10', v:'JAC'}, {d:'2027-01-12', v:'FH'}, {d:'2027-01-14', v:'FH'},
+    {d:'2027-01-19', v:'FH'}, {d:'2027-01-21', v:'FH'}, {d:'2027-01-24', v:'JAC'},
+    {d:'2027-01-26', v:'FH'}, {d:'2027-01-29', v:'FH'},
+    {d:'2027-02-02', v:'FH'}, {d:'2027-02-05', v:'FH'}, {d:'2027-02-07', v:'JAC'},
+    {d:'2027-02-09', v:'FH'}, {d:'2027-02-11', v:'FH'}, {d:'2027-02-14', v:'JAC'},
+    {d:'2027-02-16', v:'FH'}, {d:'2027-02-18', v:'FH'}, {d:'2027-02-23', v:'FH'},
+    {d:'2027-02-25', v:'FH'}, {d:'2027-02-28', v:'JAC'},
+    {d:'2027-03-02', v:'FH'}, {d:'2027-03-04', v:'FH'}, {d:'2027-03-09', v:'FH'},
   ];
 
   const TOURNAMENTS = [
@@ -426,11 +429,14 @@ footer {
   const today = fmt(new Date());
 
   // Next practice
-  const np = PRACTICES.find(d => d >= today);
+  const np = PRACTICES.find(p => p.d >= today);
   if (np) {
-    document.getElementById('np-date').textContent = fmtD(np);
-    document.getElementById('np-name').textContent = '6:00 – 8:00 PM';
-    document.getElementById('np-detail').textContent = 'The Prairie School';
+    const npDate = pdate(np.d);
+    const npTime = npDate.getDay() === 0 ? '9–11 AM' : '4:15–6:15 PM';
+    const npVenue = np.v === 'FH' ? 'Prairie Field House' : 'Johnson Athletic Complex';
+    document.getElementById('np-date').textContent = fmtD(np.d);
+    document.getElementById('np-name').textContent = npTime;
+    document.getElementById('np-detail').textContent = npVenue;
   } else {
     document.getElementById('np-date').textContent = 'Season complete';
   }
