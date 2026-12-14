@@ -362,6 +362,7 @@ footer {
   <span>© 2026 · 2026–27 Season</span>
 </footer>
 
+<script src="schedule.js"></script>
 <script>
   // HAMBURGER
   const navToggle = document.getElementById('navToggle');
@@ -374,34 +375,8 @@ footer {
     navLinks.classList.remove('open'); navToggle.classList.remove('open');
   }));
 
-  // DATA
-  // Matches practices.html — update both when schedule changes
-  const PRACTICES = [
-    {d:'2026-12-08', v:'FH'}, {d:'2026-12-11', v:'FH'}, {d:'2026-12-13', v:'JAC'},
-    {d:'2026-12-15', v:'FH'}, {d:'2026-12-18', v:'JAC'}, {d:'2026-12-20', v:'JAC'},
-    {d:'2026-12-21', v:'JAC'}, {d:'2026-12-23', v:'JAC'}, {d:'2026-12-28', v:'JAC'},
-    {d:'2026-12-30', v:'JAC'},
-    {d:'2027-01-03', v:'JAC'}, {d:'2027-01-05', v:'FH'}, {d:'2027-01-07', v:'FH'},
-    {d:'2027-01-10', v:'JAC'}, {d:'2027-01-12', v:'FH'}, {d:'2027-01-14', v:'FH'},
-    {d:'2027-01-19', v:'FH'}, {d:'2027-01-21', v:'FH'}, {d:'2027-01-24', v:'JAC'},
-    {d:'2027-01-26', v:'FH'}, {d:'2027-01-29', v:'FH'},
-    {d:'2027-02-02', v:'FH'}, {d:'2027-02-05', v:'FH'}, {d:'2027-02-07', v:'JAC'},
-    {d:'2027-02-09', v:'FH'}, {d:'2027-02-11', v:'FH'}, {d:'2027-02-14', v:'JAC'},
-    {d:'2027-02-16', v:'FH'}, {d:'2027-02-18', v:'FH'}, {d:'2027-02-23', v:'FH'},
-    {d:'2027-02-25', v:'FH'}, {d:'2027-02-28', v:'JAC'},
-    {d:'2027-03-02', v:'FH'}, {d:'2027-03-04', v:'FH'}, {d:'2027-03-09', v:'FH'},
-  ];
-
-  const TOURNAMENTS = [
-    { name: 'JVC Winter Classic',             start: '2027-01-16', end: '2027-01-17', major: false, location: 'Baird Center, Milwaukee' },
-    { name: "WI Jr's January Jam",            start: '2027-01-31', end: '2027-01-31', major: false, location: 'Pleasant Prairie RecPlex' },
-    { name: 'Molten Wisconsin VB Fest',       start: '2027-03-06', end: '2027-03-07', major: false, location: 'Center Court Sports Complex, Waukesha' },
-    { name: 'Badger Regional Championship',   start: '2027-03-13', end: '2027-03-14', major: true,  location: 'Baird Center, Milwaukee' },
-    { name: "Mizuno Diggin' in the Dells II", start: '2027-04-10', end: '2027-04-11', major: false, location: 'Wisconsin Dells' },
-    { name: 'Cream City Challenge #1',        start: '2027-04-17', end: '2027-04-17', major: false, location: 'New Berlin' },
-    { name: 'Cornbelt Showdown',              start: '2027-05-01', end: '2027-05-02', major: false, location: 'Milwaukee County Sports Complex, Franklin' },
-    { name: 'JVC Grand Slam',                 start: '2027-05-15', end: '2027-05-16', major: true,  location: 'WI State Fair Expo Center, West Allis' },
-  ];
+  const PRACTICES = SCHEDULE.practices;
+  const TOURNAMENTS = SCHEDULE.tournaments;
 
   // Add announcements here — newest first.
   // { text: 'No practice Dec 23.', date: 'Dec 15', urgent: false }

@@ -174,49 +174,12 @@
     <span>© 2026 · Racine, WI</span>
   </footer>
 
+  <script src="schedule.js"></script>
   <script>
     const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
     const DAYS_SHORT = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 
-    // Times: Sundays 9–11 AM, all other days 4:15–6:15 PM
-    // Practices after March 9 are not confirmed yet — add them here when they are.
-    const PRACTICES = [
-      {d:'2026-12-08', v:'FH'},
-      {d:'2026-12-11', v:'FH'},
-      {d:'2026-12-13', v:'JAC'},
-      {d:'2026-12-15', v:'FH'},
-      {d:'2026-12-18', v:'JAC'},
-      {d:'2026-12-20', v:'JAC'},
-      {d:'2026-12-21', v:'JAC'},
-      {d:'2026-12-23', v:'JAC'},
-      {d:'2026-12-28', v:'JAC'},
-      {d:'2026-12-30', v:'JAC'},
-      {d:'2027-01-03', v:'JAC'},
-      {d:'2027-01-05', v:'FH'},
-      {d:'2027-01-07', v:'FH'},
-      {d:'2027-01-10', v:'JAC'},
-      {d:'2027-01-12', v:'FH'},
-      {d:'2027-01-14', v:'FH'},
-      {d:'2027-01-19', v:'FH'},
-      {d:'2027-01-21', v:'FH'},
-      {d:'2027-01-24', v:'JAC'},
-      {d:'2027-01-26', v:'FH'},
-      {d:'2027-01-29', v:'FH'},
-      {d:'2027-02-02', v:'FH'},
-      {d:'2027-02-05', v:'FH'},
-      {d:'2027-02-07', v:'JAC'},
-      {d:'2027-02-09', v:'FH'},
-      {d:'2027-02-11', v:'FH'},
-      {d:'2027-02-14', v:'JAC'},
-      {d:'2027-02-16', v:'FH'},
-      {d:'2027-02-18', v:'FH'},
-      {d:'2027-02-23', v:'FH'},
-      {d:'2027-02-25', v:'FH'},
-      {d:'2027-02-28', v:'JAC'},
-      {d:'2027-03-02', v:'FH'},
-      {d:'2027-03-04', v:'FH'},
-      {d:'2027-03-09', v:'FH'},
-    ];
+    const PRACTICES = SCHEDULE.practices;
 
     function pdate(s) {
       const [y,m,d] = s.split('-').map(Number);
@@ -246,11 +209,7 @@
       </div>`;
     }
 
-    const PRE_SEASON = [
-      { d: '2026-11-14', time: '12–2 PM',  venue: 'JAC' },
-      { d: '2026-11-22', time: '8–10 AM', venue: 'JAC' },
-      { d: '2026-11-24', time: '8–10 AM', venue: 'JAC' },
-    ];
+    const PRE_SEASON = SCHEDULE.preseason;
 
     function render() {
       const today = new Date();
