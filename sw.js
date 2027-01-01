@@ -10,13 +10,15 @@
  *
  * When you add a new app page, add it to APP_PAGES and bump VERSION.
  */
-const VERSION = "wind-v1";
+const VERSION = "wind-v2";
 const APP_PAGES = [
   "/team.html",
   "/calendar.html",
   "/practices.html",
   "/tournaments.html",
   "/index.html",
+  "/schedule.js",
+  "/theme.css",
   "/favicon.svg",
   "/apple-touch-icon.png",
   "/icon-192.png",
