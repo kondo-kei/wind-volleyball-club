@@ -6,18 +6,10 @@
 const SCHEDULE = {
 
   // Pre-season optional practices (Nov 2026)
-  preseason: [
-    { d: '2026-11-14', time: '12–2 PM',  venue: 'JAC' },
-    { d: '2026-11-22', time: '8–10 AM', venue: 'JAC' },
-    { d: '2026-11-24', time: '8–10 AM', venue: 'JAC' },
-  ],
+  preseason: [],
 
   // Season practices. Add new dates here when confirmed.
   practices: [
-    {d:'2026-12-08', v:'FH'}, {d:'2026-12-11', v:'FH'}, {d:'2026-12-13', v:'JAC'},
-    {d:'2026-12-15', v:'FH'}, {d:'2026-12-18', v:'JAC'}, {d:'2026-12-20', v:'JAC'},
-    {d:'2026-12-21', v:'JAC'}, {d:'2026-12-23', v:'JAC'}, {d:'2026-12-28', v:'JAC'},
-    {d:'2026-12-30', v:'JAC'},
     {d:'2027-01-03', v:'JAC'}, {d:'2027-01-05', v:'FH'}, {d:'2027-01-07', v:'FH'},
     {d:'2027-01-10', v:'JAC'}, {d:'2027-01-12', v:'FH'}, {d:'2027-01-14', v:'FH'},
     {d:'2027-01-19', v:'FH'}, {d:'2027-01-21', v:'FH'}, {d:'2027-01-24', v:'JAC'},
